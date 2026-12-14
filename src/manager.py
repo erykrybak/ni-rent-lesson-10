@@ -144,6 +144,12 @@ class Manager:
         Raises:
         ------
             ValueError: If month is outside the range 1-12.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment_costs("apart-polanka", year=2025, month=1)
+            910.0
         """
         if month is not None and (month < 1 or month > 12):
             raise ValueError("Month must be between 1 and 12")
@@ -288,6 +294,12 @@ class Manager:
         Returns:
         -------
             float: Tax amount rounded to whole PLN.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(year=2025, month=1, tax_rate=0.085)
+            638.0
         """
         total_income = sum(
             transfer.amount_pln
@@ -326,6 +338,12 @@ class Manager:
         Returns:
         -------
             float: Total income from transfers minus total bills due in PLN.
+
+        Example:
+        -------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
+            6490.0
         """
         total_income = sum(
             transfer.amount_pln
