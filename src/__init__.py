@@ -45,5 +45,6 @@ Highlights
 Authors
 ------
 Łukasz Kułacz - initial implementation, testing, documentation
+Eryk Rybak - documentation, debugging, profiling
 
 """
